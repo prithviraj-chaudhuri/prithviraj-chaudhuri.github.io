@@ -2,6 +2,14 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+Use Node.js 22. If you use [nvm](https://github.com/nvm-sh/nvm), select the
+project's version before starting the server:
+
+```bash
+nvm install
+nvm use
+```
+
 First, run the development server:
 
 ```bash
@@ -15,6 +23,17 @@ bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+### Node.js 25 localStorage error
+
+The version of Next.js used by this project can fail during development on
+Node.js 25 with `localStorage.getItem is not a function`. Switch to Node.js 22
+and restart the development server. As a temporary workaround on Node.js 25,
+disable Node's Web Storage API for the server process:
+
+```bash
+NODE_OPTIONS=--no-webstorage npm run dev
+```
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

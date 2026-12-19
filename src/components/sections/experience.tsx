@@ -14,7 +14,8 @@ import {
     SheetTitle, 
     SheetTrigger 
 } from "../ui/sheet";
-import { Briefcase } from "lucide-react";
+import { ArrowRight, Briefcase } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface Project {
     description: string;
@@ -120,43 +121,86 @@ export default function Experience({ data = defaultExperienceData }: ExperienceP
                                         dangerouslySetInnerHTML={{ __html: experience.role }}
                                     />
                                     <p className="mt-2 text-sm">{experience.description}</p>
-                                    {experience.projects && experience.projects.length > 0 && (
-                                        <div className="mt-3">
-                                            <Sheet>
-                                                <SheetTrigger>
-                                                    <span className="text-sm font-medium cursor-pointer text-blue-600 hover:underline">
-                                                        View Projects ({experience.projects.length})
-                                                    </span>
-                                                </SheetTrigger>
-                                                <SheetContent>
-                                                    <SheetHeader>
-                                                        <SheetTitle><br></br></SheetTitle>
-                                                        <SheetDescription asChild>
-                                                            <div className="h-[calc(100vh-8rem)] overflow-y-auto pr-4">
-                                                                {experience.projects.map((project, index) => (
-                                                                    <div key={index} className="mb-4 border-b pb-4 last:border-b-0 last:pb-0">
-                                                                        <h3 className="font-semibold text-foreground">{project.description}</h3>
-                                                                        <div className="mt-2 flex flex-wrap gap-1">
-                                                                            {project.tech_used.map((tech, techIndex) => (
-                                                                                <div key={techIndex} className="flex items-center gap-1.5 bg-secondary text-secondary-foreground rounded-full px-3 py-1 text-xs font-medium">
-                                                                                    <span>{tech}</span>
-                                                                                </div>
-                                                                            ))}
-                                                                        </div>
-                                                                        {/* <ul className="list-disc list-inside ml-4 mt-2 space-y-1 text-sm text-foreground">
-                                                                            {project.highlights.map((highlight, highlightIndex) => (
-                                                                                <li key={highlightIndex}>{highlight}</li>
-                                                                            ))}
-                                                                        </ul> */}
-                                                                    </div>
+                                    <div className="mt-3">
+                                        <Sheet>
+                                            <SheetTrigger asChild>
+                                                <Button variant="link" className="h-auto px-0 text-sm font-medium text-blue-600 hover:underline">
+                                                    Read more
+                                                    <ArrowRight className="h-3.5 w-3.5" />
+                                                </Button>
+                                            </SheetTrigger>
+                                            <SheetContent className="w-[92vw] overflow-hidden p-0 sm:w-[800px] sm:max-w-[800px]">
+                                                <SheetHeader className="border-b pr-12">
+                                                    <SheetTitle className="text-xl">{experience.title}</SheetTitle>
+                                                    <SheetDescription>
+                                                        <span className="font-medium text-foreground">{experience.role}</span>
+                                                        <span className="mx-2">•</span>
+                                                        {experience.time}
+                                                    </SheetDescription>
+                                                </SheetHeader>
+                                                <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-8">
+                                                    <section className="space-y-3">
+                                                        <h4 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Description</h4>
+                                                        <p className="text-sm leading-6 text-foreground">{experience.description}</p>
+                                                    </section>
+
+                                                    {experience.responsibilities?.length > 0 && (
+                                                        <section className="mt-6 space-y-3">
+                                                            <h4 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Responsibilities</h4>
+                                                            <ul className="space-y-2 text-sm leading-6 text-foreground">
+                                                                {experience.responsibilities.map((responsibility, responsibilityIndex) => (
+                                                                    <li key={responsibilityIndex} className="flex gap-2">
+                                                                        <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" />
+                                                                        <span>{responsibility}</span>
+                                                                    </li>
                                                                 ))}
-                                                            </div>
-                                                        </SheetDescription>
-                                                    </SheetHeader>
-                                                </SheetContent>
-                                            </Sheet>
-                                        </div>
-                                    )}
+                                                            </ul>
+                                                        </section>
+                                                    )}
+
+                                                    {experience.projects?.length > 0 && (
+                                                        <section className="mt-8 space-y-4">
+                                                            <h4 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                                                                Projects ({experience.projects.length})
+                                                            </h4>
+                                                            {experience.projects.map((project, projectIndex) => (
+                                                                <article key={projectIndex} className="rounded-lg border bg-card p-5">
+                                                                    <h3 className="font-semibold leading-6 text-foreground">{project.description}</h3>
+
+                                                                    {project.tech_used?.length > 0 && (
+                                                                        <div className="mt-3">
+                                                                            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Technologies</p>
+                                                                            <div className="flex flex-wrap gap-2">
+                                                                                {project.tech_used.map((tech, techIndex) => (
+                                                                                    <span key={techIndex} className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
+                                                                                        {tech}
+                                                                                    </span>
+                                                                                ))}
+                                                                            </div>
+                                                                        </div>
+                                                                    )}
+
+                                                                    {project.highlights?.length > 0 && (
+                                                                        <div className="mt-4">
+                                                                            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Responsibilities &amp; impact</p>
+                                                                            <ul className="space-y-2 text-sm leading-6 text-foreground">
+                                                                                {project.highlights.map((highlight, highlightIndex) => (
+                                                                                    <li key={highlightIndex} className="flex gap-2">
+                                                                                        <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary/70" />
+                                                                                        <span>{highlight}</span>
+                                                                                    </li>
+                                                                                ))}
+                                                                            </ul>
+                                                                        </div>
+                                                                    )}
+                                                                </article>
+                                                            ))}
+                                                        </section>
+                                                    )}
+                                                </div>
+                                            </SheetContent>
+                                        </Sheet>
+                                    </div>
                                 </div>
                             </div>
                         </div>

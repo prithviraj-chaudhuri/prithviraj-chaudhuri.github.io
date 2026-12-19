@@ -59,8 +59,7 @@ export default function About({ data = defaultData }: AboutProps) {
                             <Mail size={16} className="text-muted-foreground" /> 
                             <Link
                                 href={`mailto:${data.email}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                aria-label={`Email ${data.name} at ${data.email}`}
                                 className="flex items-center text-sm text-blue-600 hover:underline"
                             >
                                 {data.email}
@@ -72,7 +71,8 @@ export default function About({ data = defaultData }: AboutProps) {
                             <Link
                                 href={`https://${data.linkedin}`} 
                                 target="_blank" 
-                                rel="noopener noreferrer" 
+                                rel="noopener noreferrer"
+                                aria-label={`Open ${data.name}'s LinkedIn profile in a new tab`}
                                 className="flex items-center text-sm text-blue-600 hover:underline"
                             >
                                 {data.linkedin}
@@ -83,11 +83,11 @@ export default function About({ data = defaultData }: AboutProps) {
                 </div>
             </CardContent>
             <CardFooter className="flex justify-between">
-                <a href={data.resume} download>
-                    <Button variant="outline">
+                <Button asChild variant="outline">
+                    <a href={data.resume} download aria-label="Download Prithviraj Chaudhuri's resume">
                         Download Resume
-                    </Button>
-                </a>
+                    </a>
+                </Button>
             </CardFooter>
         </Card>
     );

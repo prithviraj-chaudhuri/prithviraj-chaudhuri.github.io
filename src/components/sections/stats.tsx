@@ -18,9 +18,11 @@ export default async function Github({ username }: { username: string }) {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <Card className="col-span-full">
                 <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                        <GitBranch className="h-5 w-5" />
-                        GitHub Contributions
+                    <CardTitle asChild className="flex items-center gap-2">
+                        <h2>
+                            <GitBranch aria-hidden="true" className="h-5 w-5" />
+                            GitHub Contributions
+                        </h2>
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -54,6 +56,7 @@ export default async function Github({ username }: { username: string }) {
                         href={`https://github.com/${username}`}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label="View GitHub profile in a new tab"
                         className="flex items-center text-sm text-blue-600 hover:underline"
                     >
                         View GitHub Profile <ExternalLink className="ml-1 h-4 w-4" />

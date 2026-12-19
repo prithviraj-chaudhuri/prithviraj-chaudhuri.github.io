@@ -69,9 +69,11 @@ export default function Skill({ data = skillsData }: SkillProps) {
     return (
         <Card className="">
             <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                    <Wrench className="h-5 w-5" />
-                    Skills
+                <CardTitle asChild className="flex items-center gap-2">
+                    <h2>
+                        <Wrench aria-hidden="true" className="h-5 w-5" />
+                        Skills
+                    </h2>
                 </CardTitle>
             </CardHeader>
             <CardContent>
@@ -85,7 +87,7 @@ export default function Skill({ data = skillsData }: SkillProps) {
                         <div className="flex flex-wrap gap-2">
                             {category.list?.map((item, index) => (
                                 <div key={index} className="flex items-center gap-1.5 text-sm bg-muted px-2 py-1 rounded">
-                                    {item.icon && <i className={item.icon}></i>}
+                                    {item.icon && <i aria-hidden="true" className={item.icon}></i>}
                                     <span>{item.skill}</span>
                                 </div>
                             ))}

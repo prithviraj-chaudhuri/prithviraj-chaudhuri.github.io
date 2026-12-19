@@ -3,7 +3,7 @@
         "github_username": "prithviraj-chaudhuri",
         "contact": {
             "name": "Prithviraj Chaudhuri",
-            "title": "Principal Software Applications Engineer",
+            "title": "Application Developer",
             "bio":"I’m a software engineer passionate about transforming complex ideas into simple, reliable experiences. I love crafting systems that work well, grow smoothly, and keep me learning along the way.",
             "location": "Albany, New York, USA",
             "email": "p.chaudhuri1993@gmail.com",
@@ -13,11 +13,12 @@
         },
         "site": {
             "url": "https://prithviraj-chaudhuri.github.io",
-            "title": "Prithviraj Chaudhuri | Principal Software Applications Engineer",
-            "description": "Principal Software Applications Engineer with expertise in AI agents, enterprise applications, cloud infrastructure, AEM, OpenShift, Python, Java, and full-stack web development.",
+            "title": "Prithviraj Chaudhuri | Application Developer",
+            "description": "Application Developer with expertise in AI agents, enterprise applications, cloud infrastructure, AEM, OpenShift, Python, Java, and full-stack web development.",
             "keywords": [
                 "Prithviraj Chaudhuri",
                 "Principal Software Applications Engineer",
+                "Application Developer",
                 "AI engineer",
                 "MCP",
                 "LangGraph",
@@ -61,7 +62,7 @@
                 "id": "course_rcc",
                 "title": "Bachelor of Technology, Computer Science",
                 "institution": "RCC Institute of Information Technology",
-                "period": "August 2012 – June 2016",
+                "period": "August 2012 - June 2016",
                 "grade": "GPA 8.71/10",
                 "courses": [
                     "Data Structures",
@@ -80,11 +81,59 @@
         ],
         "experience": [
             {
+                "id": "ibm_full",
+                "title": "IBM",
+                "time": "November 2026 - Present",
+                "role": "Application Developer",
+                "description": "I joined IBM through an internal transfer from Red Hat, where I held the role of Principal Software Applications Engineer. My job responsibilities at IBM are consistent with my role at Red Hat. My team maintains and develops a suite of applications used internally within the organization, primarily focused on managing content and tooling to improve associate productivity.",
+                "responsibilities": [
+                    "Design and implement new application features and solutions to meet internal business and technical requirements.",
+                    "Develop and maintain reliable frontend and backend functionality across the organization's application suite.",
+                    "Ensure solutions are performant, scalable, maintainable, and aligned with established software engineering best practices.",
+                    "Investigate, troubleshoot, and resolve application defects, collaborating with partner teams where needed.",
+                    "Review code and technical designs, provide implementation guidance, and contribute to architecture decisions.",
+                    "Automate workflows and operational tasks, document technical solutions, and support application deployments and infrastructure."
+                ],
+                "projects": [
+                    {
+                        "description": "Implement MLFlow instance and build developer tooling and automations around it for improving observability and evaluations for agent builders in the organization",
+                        "tech_used": [
+                            "MLFlow",
+                            "Python",
+                            "LangGraph",
+                            "GitLab CI/CD",
+                            "Bash",
+                            "Terraform",
+                            "AWS"
+                        ],
+                        "highlights": [
+                            "Built infrastructure to host MLFlow on OpenShift with optimized configurations",
+                            "Implemnted resilient backend support with AWS and postgres",
+                            "Automated user and team onboarding with compliance checks, data isolation and proper access controls",
+                            "Developer tooling enabling users to provision resources in MLFlow and provision resources without intervention from admins"
+                        ]
+                    },
+                    {
+                        "description": "Implemented custom search MCP for internal agent platforms using Google's Vertex grounded search",
+                        "tech_used": [
+                            "FastMCP",
+                            "Google Vertex AI",
+                            "Python"
+                        ],
+                        "highlights": [
+                            "Implemented security scanning for PII data sent to search queries",
+                            "Built redis backed user quota limits for search queries",
+                            "Added extra security measures to prevent prompt injection into agent context by limit output tokens and splitting large queries"
+                        ]
+                    }
+                ]
+            },
+            {
                 "id": "rh_full",
                 "title": "Red Hat",
-                "time": "June 2021 - Present",
+                "time": "June 2021 - November 2026",
                 "role": "Principal Software Applications Engineer",
-                "description": "My team maintains and develops a suite of applications used internally within the organization mainly catered towards managing content and logic around content. We build new features and solutions on top of those applications, ensure the solutions provided are optimal and follow best practices as well as resolve any bugs and defects in those applications.",
+                "description": "My team maintains and develops a suite of applications used internally within the organization, primarily focused on managing content and the logic associated with it. We build new features and solutions on top of these applications, ensure that implementations are optimal and follow engineering best practices, and investigate and resolve bugs and defects.",
                 "responsibilities": [
                     "Implement new features on applications as per requirement, ensuring the implementations follow best software engineering practices and are optimal. Requirements can be both for frontend and backend parts of the application.",
                     "Investigate and fix any defect or bug that gets highlighted, often in collaboration with other teams.",
@@ -95,21 +144,119 @@
                 ],
                 "projects": [
                     {
-                        "description": "Build and deploy solutions to accelarate AI adoption throughout the organization",
+                        "description": "Implemented custom MCP server for interacting with google workspace tools for use by associates",
+                        "tech_used": [
+                            "FastMCP",
+                            "Redis"
+                        ],
+                        "highlights": [
+                            "Built on top of https://github.com/taylorwilsdon/google_workspace_mcp and hosted on OpenShift for consumption by associates",
+                            "Added redis backend for storing mcp sessions and enabling horizontal scaling",
+                            "Added TLS support for end to end encrypted traffic",
+                            "Built Gitlab CI/CD pipelines and provisioned infrastructure for automating releases and patches",
+                            "Contributed PRs to the upstream project for security enhancements"
+                        ]
+                    },
+                    {
+                        "description": "Contributed to the design and development of the internal Deep Agent hosting platform",
                         "tech_used": [
                             "LangGraph",
-                            "Langchain",
+                            "LangChain",
+                            "OPA Policies"
+                        ],
+                        "highlights": [
+                            "Implemented support for OPA Policies to enable users to add custom policies for execution during runtime, e.g. Prevent propogation of certain terms or limiting conversation length etc."
+                        ]
+                    },
+                    {
+                        "description": "Developed an AI RAG use case integrating AEM and Google Drive content with Gemini Enterprise through a custom connector",
+                        "tech_used": [
+                            "AEM",
+                            "Gemini Enterprise",
+                            "Python",
+                            "Snowflake",
+                            "Docling"
+                        ],
+                        "highlights": [
+                            "Implemented optimized apis to export documents from AEM to avoid performance bottlenecks and ensure efficient data transfer in AEM",
+                            "Implemented snowpipes for ingestion of documents to Snowflake from AWS S3 buckets",
+                            "Leveraged docling service for parsing and extracting text from documents",
+                            "Leveraged custom google connector with document level acl and identity mapping to surface the data in our organizations Gemini Enteprise instance"
+                        ]
+                    },
+                    {
+                        "description": "Smart people search chat agent for use with internal people directory application",
+                        "tech_used": [
+                            "LangGraph",
+                            "Java Sprint Boot"
+                        ], 
+                        "highlights": [
+                            "Implemented text-to-sql generation tool to search through the table instead of indexing the data for better logical search",
+                            "Built in ACLs to prevent unauthorized access of data",
+                            "Configured and built in optimizations e.g prompt caching, agent memory, caching table structures and column descriptions",
+                            "Plan on implementing AGUI to render custom UI elements to the front end for enhanced user interaction"
+                        ]
+                    },
+                    {
+                        "description": "Developed tooling for Gemini Enterprise",
+                        "tech_used": [
                             "Gemini Enterprise",
                             "Python"
                         ],
                         "highlights": [
-                            "Implemented text-to-sql bot to return user records from databases to users based on natural language query",
-                            "Designed solution to integrate AEM documents into Gemini enterprise to enable organization wide access to documents and data",
-                            "Review architecture of a RAG implementation for serving documents regarding brand standards with slack integrations"
+                            "Added capabilities for users to get started using self service forms",
+                            "Performed proof-of-concept evaluations of Gemini Enterprise to assess platform capabilities, limitations, and production suitability"
                         ]
                     },
                     {
-                        "description": "Develop, deploy and maintain site(s) and assets hosted on marketing and sales platform Adobe Experience Manager (AEM).",
+                        "description": "Built internal data-pipelines for importing data into Red Hat's snowflake instance for consumption by custom agents and analysis",
+                        "tech_used": [
+                            "Python",
+                            "OpenShift",
+                            "Snowflake",
+                            "DBT"
+                        ],
+                        "highlights":[
+                            "Implemented data ingestion pipelines for langfuse traces, polylens call detail records and Adobe Experience Manager assets",
+                            "Built row level security to ensure all data meets compliance requirements and honors source applications access control policies",
+                            "Developed strategies for adding resiliency, consistenc and normalizations so that data is not missed or duplicated",
+                            "Ensure PII data is masked at ingestion time for added data protection"
+                        ]
+                    },
+                    {
+                        "description": "Migrate OpenStack virtual machines to OpenShift Virtualization",
+                        "tech_used": [
+                            "OpenShift Virtualization",
+                            "OpenShift",
+                            "OpenStack",
+                            "oc CLI",
+                            "Ansible Automation Platform",
+                            "Linux"
+                        ],
+                        "highlights": [
+                            "Migrated OpenStack virtual machines to OpenShift virtual machines using the oc CLI.",
+                            "Automated migration activities with the Ansible Automation Platform.",
+                            "Improved infrastructure compliance and modernized the organization's hosting platform."
+                        ]
+                    },
+                    {
+                        "description": "Deliver AI and agentic automation proof-of-concepts for internal applications",
+                        "tech_used": [
+                            "LangGraph",
+                            "LangChain",
+                            "Gemini Enterprise",
+                            "MCP",
+                            "Google Workspace",
+                            "Python"
+                        ],
+                        "highlights": [
+                            "Contributed to a RAG proof of concept that generated responses from organizational documents using LangChain.",
+                            "Implemented multiple agentic AI proof-of-concepts for internal Red Hat use cases.",
+                            "Automated marketing workflows using Adobe Workfront and Workfront Fusion with third-party integrations."
+                        ]
+                    },
+                    {
+                        "description": "Develop and maintain site(s) and assets hosted on Adobe Experience Manager (AEM)",
                         "tech_used": [
                             "Apache Sling",
                             "JCR",
@@ -128,16 +275,21 @@
                         ]
                     },
                     {
-                        "description": "Migrate on prem implementation of Lucidworks fusion to on AWS EKS and maintain new installation",
+                        "description": "Modernize and optimize the Lucidworks search platform on AWS EKS",
                         "tech_used": [
                             "AWS",
-                            "EKS",
+                            "Amazon EKS",
                             "Kubernetes",
-                            "Helm"
+                            "Helm",
+                            "AWS CLI",
+                            "Linux",
+                            "Logging and monitoring tools"
                         ],
                         "highlights": [
-                            "Led deployment Lucidworks fusion on AWS EKS to stay up-to-date with newest version",
-                            "Coordinated with IT Cloud teams to ensure deployment followed proper compliance requirements and security protocols",
+                            "Implemented multiple cost-saving mechanisms for AWS search-cluster consumption and usage.",
+                            "Led deployment of Lucidworks Fusion on AWS EKS to stay up to date with the newest version.",
+                            "Created and executed AWS EKS upgrade plans and configured logging and monitoring for critical issues.",
+                            "Coordinated with IT Cloud teams to ensure deployment followed proper compliance requirements and security protocols", 
                             "Troubleshooted instance via AWS and Kubernetes CLI and developed recovery scripts for corrupted pods for faster resolution times",
                             "Performed POCs to enhance logging and monitoring to ensure relevant alerts and minimal cost impact",
                             "Performed regular upgrade and debug sessions with vendor for installation"
@@ -161,7 +313,58 @@
                         ]
                     },
                     {
-                        "description": "Alfresco",
+                        "description": "Modernize OpenShift and OpenStack application infrastructure",
+                        "tech_used": [
+                            "OpenShift",
+                            "OpenStack",
+                            "Ansible",
+                            "GitLab CI/CD",
+                            "Docker",
+                            "AWS EKS",
+                            "Linux",
+                            "Cypress"
+                        ],
+                        "highlights": [
+                            "Migrated applications from legacy OpenShift clusters to newer clusters and updated CI/CD pipelines.",
+                            "Configured AWS EKS infrastructure to host a vendor-provided crawling and data-pipeline application.",
+                            "Developed GitLab pipelines to build and run Docker images and execute functional tests on OpenStack hosts.",
+                            "Created Ansible playbooks to provision virtual hosts on OpenStack and migrate applications from existing hosts.",
+                            "Implemented a Cypress automated-testing framework and customized GitLab pipelines for deployment validation.",
+                            "Provisioned an automated-testing host on OpenStack and integrated it into application delivery pipelines."
+                        ]
+                    },
+                    {
+                        "description": "Deploy a shared business workflow engine on OpenShift",
+                        "tech_used": [
+                            "OpenShift",
+                            "Kubernetes",
+                            "GitLab CI/CD",
+                            "Workflow engine",
+                            "Docker",
+                            "Linux"
+                        ],
+                        "highlights": [
+                            "Designed and developed infrastructure for a business-process workflow engine on OpenShift.",
+                            "Configured automated deployment pipelines in GitLab for consumption by other Red Hat teams.",
+                            "Established a reusable workflow service for internal business and engineering teams."
+                        ]
+                    },
+                    {
+                        "description": "Improve developer onboarding and application hosting enablement",
+                        "tech_used": [
+                            "Backstage",
+                            "Markdown documentation",
+                            "OpenShift",
+                            "Git",
+                            "CI/CD"
+                        ],
+                        "highlights": [
+                            "Created detailed onboarding documentation for applications to be hosted on Backstage.",
+                            "Standardized technical guidance to improve developer enablement and onboarding efficiency."
+                        ]
+                    },
+                    {
+                        "description": "Enhance the Alfresco document management platform",
                         "tech_used": [
                             "Alfresco",
                             "Java",
@@ -469,6 +672,21 @@
                         "skill": "LangGraph",
                         "tag": "frameworks",
                         "icon": "devicon-python-plain"
+                    },
+                    {
+                        "skill": "LangChain",
+                        "tag": "frameworks",
+                        "icon": "devicon-python-plain"
+                    },
+                    {
+                        "skill": "Google Workspace",
+                        "tag": "platforms",
+                        "icon": "devicon-googlecloud-plain"
+                    },
+                    {
+                        "skill": "Adobe Workfront",
+                        "tag": "platforms",
+                        "icon": "devicon-javascript-plain"
                     },
                     {
                         "skill": "Google ADK",
