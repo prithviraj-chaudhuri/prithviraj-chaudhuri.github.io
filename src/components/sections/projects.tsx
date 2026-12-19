@@ -57,11 +57,11 @@ export default function Project({ data = defaultProjectsData }: ProjectProps) {
     return (
         <Card className="">
             <CardHeader>
-                <CardTitle className="text-2xl tracking-tight">
-                    <div className="flex items-center gap-x-2">
-                        <FilesIcon className="inline-block h-8 w-8 text-primary" />
+                <CardTitle asChild className="text-2xl tracking-tight">
+                    <h2 className="flex items-center gap-x-2">
+                        <FilesIcon aria-hidden="true" className="inline-block h-8 w-8 text-primary" />
                         Projects
-                    </div>
+                    </h2>
                 </CardTitle>
                 <CardDescription className="text-muted-foreground mt-2"></CardDescription>
             </CardHeader>
