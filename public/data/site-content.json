@@ -162,7 +162,7 @@
                         "tech_used": [
                             "LangGraph",
                             "LangChain",
-                            "OPA Policies"
+                            "OPA Engine and Rego policies"
                         ],
                         "highlights": [
                             "Implemented support for OPA Policies to enable users to add custom policies for execution during runtime, e.g. Prevent propogation of certain terms or limiting conversation length etc."
@@ -185,7 +185,7 @@
                         ]
                     },
                     {
-                        "description": "Smart people search chat agent for use with internal people directory application",
+                        "description": "Built smart people search agent for use with internal people directory application",
                         "tech_used": [
                             "LangGraph",
                             "Java Sprint Boot"
@@ -216,7 +216,7 @@
                             "Snowflake",
                             "DBT"
                         ],
-                        "highlights":[
+                        "highlights": [
                             "Implemented data ingestion pipelines for langfuse traces, polylens call detail records and Adobe Experience Manager assets",
                             "Built row level security to ensure all data meets compliance requirements and honors source applications access control policies",
                             "Developed strategies for adding resiliency, consistenc and normalizations so that data is not missed or duplicated",
