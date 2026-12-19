@@ -5,6 +5,8 @@ import Experience from "@/components/sections/experience"
 import Education from "@/components/sections/education"
 import Skill from "@/components/sections/skill"
 import Project from "@/components/sections/projects"
+import SelectedWork from "@/components/sections/selected-work"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 import siteContent from "../../public/data/site-content.json"
 import Github from "@/components/sections/stats"
@@ -73,18 +75,23 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <main id="main-content" className="flex flex-col items-center justify-center min-h-screen">
-        <div className="grid gap-4 p-8 max-w-[1500px] mx-auto md:grid-cols-3 md:mt-20">
-          <div className="grid gap-4 md:col-span-1 content-start">
-            <About data={siteContent.content.contact}/>
-            <Skill data={siteContent.content.skills}/>
-            <Github username={siteContent.content.github_username}/>
-          </div>
-          <div className="grid gap-4 md:col-span-2 content-start">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-background focus:p-3 focus:text-foreground">Skip to content</a>
+      <main id="main-content" className="mx-auto min-h-screen max-w-[1440px] px-4 py-6 sm:px-8 sm:py-10 lg:px-12">
+        <div className="mb-4 flex justify-end">
+          <ThemeToggle />
+        </div>
+        <About data={siteContent.content.contact}/>
+        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
+          <div className="grid min-w-0 gap-6">
+            <SelectedWork data={siteContent.content.selected_work}/>
             <Experience data={siteContent.content.experience}/>
             <Education data={siteContent.content.educational_qualification}/>
             <Project data={siteContent.content.projects}/>
           </div>
+          <aside aria-label="Skills and GitHub" className="grid min-w-0 gap-6">
+            <Skill data={siteContent.content.skills}/>
+            <Github username={siteContent.content.github_username}/>
+          </aside>
         </div>
       </main>
     </>

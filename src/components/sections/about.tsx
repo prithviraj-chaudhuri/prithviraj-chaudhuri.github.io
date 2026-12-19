@@ -1,94 +1,67 @@
 import * as React from "react";
-import { Button } from "@/components/ui/button";
-import {
-    Card,
-    CardContent,
-    CardFooter,
-    CardHeader,
-} from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@radix-ui/react-avatar";
-import { MapPin, Mail, Linkedin, ExternalLink } from "lucide-react";
-import Link from "next/link";
+import { ArrowDown, ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface AboutProps {
-    data?: {
-        name?: string;
-        title?: string;
-        bio?: string;
-        location?: string;
-        email?: string;
-        linkedin?: string;
-        avatar?: string;
-        resume?: string;
-    }
+    data: {
+        name: string;
+        title: string;
+        bio: string;
+        location: string;
+        email: string;
+        linkedin: string;
+        avatar: string;
+        resume: string;
+    };
 }
 
-const defaultData = {
-    name: "First Name Last Name",
-    title: "Job Title",
-    bio: "Passionate about building scalable web applications and solving complex problems. Experienced in full-stack development with expertise in React, TypeScript, and Node.js.",
-    location: "City, State, Country",
-    email: "example@mail.com",
-    linkedin: "linkedin.com/in/username",
-    avatar: "/images/profile.jpeg",
-    resume: "/path/to/resume.pdf"
-}
-
-export default function About({ data = defaultData }: AboutProps) {
-
+export default function About({ data }: AboutProps) {
     return (
-        <Card className="">
-            <CardHeader>
-                <Avatar className="max-h-[350px] max-w-[320px] w-full h-auto mx-auto">
-                    <AvatarImage src={data.avatar} alt={data.name} className="rounded-full object-cover w-full h-full" />
-                    <AvatarFallback className="text-4xl">
-                        {data.name?.split(" ").map(word => word[0]).join("").toUpperCase() || "?"}
-                    </AvatarFallback>
-                </Avatar>
-            </CardHeader>
-            <CardContent className="space-y-2">
-                <div className="text-left">
-                    <h2 className="text-2xl font-bold mb-2">{data.name}</h2>
-                    <p className="text-muted-foreground mb-2">{data.title}</p>
-                    <p className="mb-4">{data.bio}</p>
-                    <div className="space-y-1 text-sm">
-                        <p className="flex items-center gap-2">
-                            <MapPin size={16} className="text-muted-foreground" /> {data.location}
-                        </p>
-                        <p className="flex items-center gap-2">
-                            <Mail size={16} className="text-muted-foreground" /> 
-                            <Link
-                                href={`mailto:${data.email}`}
-                                aria-label={`Email ${data.name} at ${data.email}`}
-                                className="flex items-center text-sm text-blue-600 hover:underline"
-                            >
-                                {data.email}
-                                <ExternalLink className="ml-1 h-4 w-4" />
-                            </Link>
-                        </p>
-                        <p className="flex items-center gap-2">
-                            <Linkedin size={16} className="text-muted-foreground" /> 
-                            <Link
-                                href={`https://${data.linkedin}`} 
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                aria-label={`Open ${data.name}'s LinkedIn profile in a new tab`}
-                                className="flex items-center text-sm text-blue-600 hover:underline"
-                            >
-                                {data.linkedin}
-                                <ExternalLink className="ml-1 h-4 w-4" />
-                            </Link>
-                        </p>
+        <section aria-labelledby="intro-heading" className="hero-panel relative overflow-hidden rounded-3xl border p-6 sm:p-10 lg:p-12">
+            <div className="relative grid min-w-0 items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12">
+                <div className="min-w-0 max-w-3xl">
+                    <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--portfolio-accent)]">
+                        {data.title} <span aria-hidden="true">/</span> {data.location}
+                    </p>
+                    <h1 id="intro-heading" className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+                        {data.name}
+                    </h1>
+                    <p className="mt-5 max-w-2xl text-lg font-medium leading-relaxed sm:text-xl">
+                        Building reliable applications, AI-powered tools, and developer experiences.
+                    </p>
+                    <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+                        {data.bio}
+                    </p>
+                    <div className="mt-7 flex flex-wrap gap-3">
+                        <Button asChild size="lg" className="portfolio-primary h-11">
+                            <a href="#selected-work">View selected work <ArrowDown aria-hidden="true" /></a>
+                        </Button>
+                        <Button asChild variant="outline" size="lg" className="h-11">
+                            <a href={data.resume} download>Download résumé <Download aria-hidden="true" /></a>
+                        </Button>
+                    </div>
+                    <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted-foreground">
+                        <span className="inline-flex items-center gap-2"><MapPin aria-hidden="true" className="size-4" />{data.location}</span>
+                        <a className="portfolio-link inline-flex items-center gap-2" href={`mailto:${data.email}`}>
+                            <Mail aria-hidden="true" className="size-4" /> {data.email}
+                        </a>
+                        <a className="portfolio-link inline-flex items-center gap-1" href={data.linkedin} target="_blank" rel="noopener noreferrer">
+                            LinkedIn <ArrowUpRight aria-hidden="true" className="size-4" />
+                            <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
                     </div>
                 </div>
-            </CardContent>
-            <CardFooter className="flex justify-between">
-                <Button asChild variant="outline">
-                    <a href={data.resume} download aria-label="Download Prithviraj Chaudhuri's resume">
-                        Download Resume
-                    </a>
-                </Button>
-            </CardFooter>
-        </Card>
+                <Avatar
+                    className="row-start-1 inline-flex size-28 shrink-0 overflow-hidden rounded-full border-4 border-background/70 shadow-lg sm:size-36 md:row-auto md:size-48 lg:size-56"
+                    style={{ maxWidth: "14rem", maxHeight: "14rem", aspectRatio: "1 / 1" }}
+                >
+                    <AvatarImage src={data.avatar} alt={data.name} className="h-full w-full object-cover" />
+                    <AvatarFallback className="flex h-full w-full items-center justify-center bg-muted text-3xl">
+                        {data.name.split(" ").map(word => word[0]).join("").toUpperCase()}
+                    </AvatarFallback>
+                </Avatar>
+            </div>
+        </section>
     );
 }

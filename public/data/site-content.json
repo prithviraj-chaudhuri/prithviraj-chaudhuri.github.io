@@ -627,6 +627,29 @@
                 ]
             }
         ],
+        "selected_work": [
+            {
+                "id": "ai-agents",
+                "category": "AI & Agentic Systems",
+                "title": "AI agents",
+                "description": "Developed Gemini Enterprise agents using MCP, A2A, and agent-defined tools to support no-code workflow automation and internal productivity use cases.",
+                "tags": ["Gemini Enterprise", "MCP", "A2A"]
+            },
+            {
+                "id": "enterprise-integrations",
+                "category": "AI & Agentic Systems",
+                "title": "Enterprise integrations",
+                "description": "Built an enterprise-ready MCP server with DCR authentication and Redis backend to enable secure Google Workspace interactions and AI-driven access to organizational data.",
+                "tags": ["MCP", "Google Workspace", "Redis"]
+            },
+            {
+                "id": "parallel-computing",
+                "category": "Systems Projects",
+                "title": "Parallel computing",
+                "description": "Improved performance of simulation algorithm by leveraging parallel device and multithreaded capabilities of CUDA, OpenACC, OpenMP and MPI. Optimized algorithm my carefully managing memory operations.",
+                "tags": ["CUDA", "OpenMP", "MPI"]
+            }
+        ],
         "projects": [
             {
                 "type": "AI & Agentic Systems",

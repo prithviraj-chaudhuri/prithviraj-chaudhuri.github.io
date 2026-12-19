@@ -90,11 +90,11 @@ export default function Experience({ data = defaultExperienceData }: ExperienceP
     return (
         <Card className="">
             <CardHeader>
-                <CardTitle className="text-2xl tracking-tight">
-                    <div className="flex items-center gap-x-2">
-                        <Briefcase className="inline-block h-8 w-8 text-primary" />
+                <CardTitle asChild className="text-2xl tracking-tight">
+                    <h2 className="flex items-center gap-x-2">
+                        <Briefcase aria-hidden="true" className="inline-block h-7 w-7 text-[var(--portfolio-accent)]" />
                         Experience
-                    </div>
+                    </h2>
                 </CardTitle>
                 <CardDescription className="text-muted-foreground mt-2"></CardDescription>
             </CardHeader>
@@ -112,7 +112,7 @@ export default function Experience({ data = defaultExperienceData }: ExperienceP
                                     </div>
                                 </div>
                                 <div className="flex-1">
-                                    <div className="flex items-center justify-between">
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
                                         <h3 className="font-bold text-base">{experience.title}</h3>
                                         <span className="text-xs bg-muted px-2 py-1 rounded">{experience.time}</span>
                                     </div>
@@ -120,11 +120,11 @@ export default function Experience({ data = defaultExperienceData }: ExperienceP
                                         className="text-muted-foreground font-medium mt-1"
                                         dangerouslySetInnerHTML={{ __html: experience.role }}
                                     />
-                                    <p className="mt-2 text-sm">{experience.description}</p>
+                                    <p className="mt-2 line-clamp-3 text-sm leading-6">{experience.description}</p>
                                     <div className="mt-3">
                                         <Sheet>
                                             <SheetTrigger asChild>
-                                                <Button variant="link" className="h-auto px-0 text-sm font-medium text-blue-600 hover:underline">
+                                                <Button variant="link" aria-label={`Read more about ${experience.title}`} className="portfolio-link h-auto px-0 text-sm font-medium">
                                                     Read more
                                                     <ArrowRight className="h-3.5 w-3.5" />
                                                 </Button>

@@ -55,11 +55,11 @@ const defaultProjectsData: ProjectCategory[] = [
 
 export default function Project({ data = defaultProjectsData }: ProjectProps) {
     return (
-        <Card className="">
+        <Card id="projects" className="scroll-mt-6">
             <CardHeader>
                 <CardTitle asChild className="text-2xl tracking-tight">
                     <h2 className="flex items-center gap-x-2">
-                        <FilesIcon aria-hidden="true" className="inline-block h-8 w-8 text-primary" />
+                        <FilesIcon aria-hidden="true" className="inline-block h-7 w-7 text-[var(--portfolio-accent)]" />
                         Projects
                     </h2>
                 </CardTitle>

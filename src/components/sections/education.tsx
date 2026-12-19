@@ -78,7 +78,7 @@ export default function Education({ data = defaultData }: EducationProps) {
             <CardHeader>
                 <CardTitle asChild className="text-2xl tracking-tight">
                     <h2 className="flex items-center gap-x-2">
-                        <GraduationCap aria-hidden="true" className="inline-block h-8 w-8 text-primary" />
+                        <GraduationCap aria-hidden="true" className="inline-block h-7 w-7 text-[var(--portfolio-accent)]" />
                         Education
                     </h2>
                 </CardTitle>

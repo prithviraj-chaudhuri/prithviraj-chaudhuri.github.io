@@ -20,7 +20,7 @@ export default async function Github({ username }: { username: string }) {
                 <CardHeader>
                     <CardTitle asChild className="flex items-center gap-2">
                         <h2>
-                            <GitBranch aria-hidden="true" className="h-5 w-5" />
+                            <GitBranch aria-hidden="true" className="h-5 w-5 text-[var(--portfolio-accent)]" />
                             GitHub Contributions
                         </h2>
                     </CardTitle>
@@ -57,7 +57,7 @@ export default async function Github({ username }: { username: string }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="View GitHub profile in a new tab"
-                        className="flex items-center text-sm text-blue-600 hover:underline"
+                        className="portfolio-link flex items-center text-sm"
                     >
                         View GitHub Profile <ExternalLink className="ml-1 h-4 w-4" />
                     </Link>

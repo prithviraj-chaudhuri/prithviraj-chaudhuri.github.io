@@ -24,6 +24,22 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+Edit `content.selected_work` in `public/data/site-content.json` to add, remove,
+reorder, or update the featured cards. Each card has a unique `id`, `category`,
+`title`, `description`, and `tags`. The complete project list is maintained
+separately under `content.projects`.
+
+### Stale styles in development
+
+If the page displays the new content with an oversized profile photo or missing
+layout styling, stop the development server and clear Next.js's development
+compiler caches before restarting it:
+
+```bash
+rm -rf .next/cache/webpack/client-development .next/cache/webpack/server-development .next/cache/webpack/client-development-fallback
+npm run dev
+```
+
 ### Node.js 25 localStorage error
 
 The version of Next.js used by this project can fail during development on

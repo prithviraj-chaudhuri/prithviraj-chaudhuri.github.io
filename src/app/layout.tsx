@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme-provider"
-import "./globals.css";
+import "./portfolio.css";
 import "devicon/devicon.min.css";
 import siteContent from "../../public/data/site-content.json";
 
