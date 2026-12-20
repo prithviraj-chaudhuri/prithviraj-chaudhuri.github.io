@@ -74,7 +74,7 @@ const defaultData: EducationItem[] = [
 
 export default function Education({ data = defaultData }: EducationProps) {
     return (
-        <Card className="">
+        <Card id="education" className="scroll-mt-6">
             <CardHeader>
                 <CardTitle asChild className="text-2xl tracking-tight">
                     <h2 className="flex items-center gap-x-2">

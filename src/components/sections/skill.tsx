@@ -9,6 +9,7 @@ import { Wrench } from "lucide-react";
 
 interface SkillItem {
     skill?: string;
+    ranking?: number;
     icon?: string;
 }
 
@@ -85,28 +86,15 @@ export default function Skill({ data = skillsData }: SkillProps) {
                             </span>
                         </div>
                         <div className="flex flex-wrap gap-2">
-                            {category.list?.slice(0, 6).map((item, index) => (
+                            {[...(category.list ?? [])]
+                                .sort((a, b) => (a.ranking ?? Infinity) - (b.ranking ?? Infinity))
+                                .map((item, index) => (
                                 <div key={index} className="flex items-center gap-1.5 text-sm bg-muted px-2 py-1 rounded">
                                     {item.icon && <i aria-hidden="true" className={item.icon}></i>}
                                     <span>{item.skill}</span>
                                 </div>
                             ))}
                         </div>
-                        {(category.list?.length ?? 0) > 6 && (
-                            <details className="mt-3">
-                                <summary className="portfolio-link w-fit cursor-pointer text-sm font-medium">
-                                    Show all {category.type?.toLowerCase()} skills
-                                </summary>
-                                <div className="mt-3 flex flex-wrap gap-2">
-                                    {category.list?.slice(6).map((item, index) => (
-                                        <div key={index} className="flex items-center gap-1.5 rounded bg-muted px-2 py-1 text-sm">
-                                            {item.icon && <i aria-hidden="true" className={item.icon}></i>}
-                                            <span>{item.skill}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </details>
-                        )}
                     </div>
                 ))}
             </CardContent>

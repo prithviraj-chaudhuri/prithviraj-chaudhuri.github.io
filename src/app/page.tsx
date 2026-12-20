@@ -5,7 +5,6 @@ import Experience from "@/components/sections/experience"
 import Education from "@/components/sections/education"
 import Skill from "@/components/sections/skill"
 import Project from "@/components/sections/projects"
-import SelectedWork from "@/components/sections/selected-work"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 import siteContent from "../../public/data/site-content.json"
@@ -64,14 +63,15 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-background focus:p-3 focus:text-foreground">Skip to content</a>
-      <main id="main-content" className="mx-auto min-h-screen max-w-[1440px] px-4 py-6 sm:px-8 sm:py-10 lg:px-12">
-        <div className="mb-4 flex justify-end">
-          <ThemeToggle />
-        </div>
+      <main id="main-content" className="terminal-shell mx-auto min-h-screen max-w-[1440px] px-4 py-6 sm:px-8 sm:py-10 lg:px-12">
+        <header className="terminal-chrome mb-4" aria-label="Terminal window">
+          <div className="terminal-chrome__dots" aria-hidden="true"><span /><span /><span /></div>
+          <p className="terminal-chrome__title">portfolio://prithviraj</p>
+          <div className="terminal-chrome__theme"><ThemeToggle /></div>
+        </header>
         <About data={siteContent.content.contact}/>
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
           <div className="grid min-w-0 gap-6">
-            <SelectedWork data={siteContent.content.selected_work}/>
             <Experience data={siteContent.content.experience}/>
             <Education data={siteContent.content.educational_qualification}/>
             <Project data={siteContent.content.projects}/>

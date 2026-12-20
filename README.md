@@ -29,14 +29,16 @@ reorder, or update the featured cards. Each card has a unique `id`, `category`,
 `title`, `description`, and `tags`. The complete project list is maintained
 separately under `content.projects`.
 
-### Stale styles in development
+### Development build output
 
-If the page displays the new content with an oversized profile photo or missing
-layout styling, stop the development server and clear Next.js's development
-compiler caches before restarting it:
+The development server uses `.next-dev`, while production builds use `.next`.
+This keeps a production build from overwriting files used by a running
+development server. If development output becomes stale or you see a Webpack
+module error, stop all development servers for this project, remove the
+development output directory, and restart the server:
 
 ```bash
-rm -rf .next/cache/webpack/client-development .next/cache/webpack/server-development .next/cache/webpack/client-development-fallback
+rm -rf .next-dev
 npm run dev
 ```
 

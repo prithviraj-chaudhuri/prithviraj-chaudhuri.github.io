@@ -17,13 +17,13 @@ interface AboutProps {
 
 export default function About({ data }: AboutProps) {
     return (
-        <section aria-labelledby="intro-heading" className="hero-panel relative overflow-hidden rounded-3xl border p-6 sm:p-10 lg:p-12">
+        <section aria-labelledby="intro-heading" className="hero-panel tui-panel relative overflow-hidden p-6 sm:p-8 lg:p-10">
             <div className="relative grid min-w-0 items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12">
                 <div className="min-w-0 max-w-3xl">
-                    <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--portfolio-accent)]">
-                        {data.title}
+                    <p className="terminal-prompt mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--portfolio-accent)]">
+                        <span aria-hidden="true">$ </span>{data.title}
                     </p>
-                    <h1 id="intro-heading" className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+                    <h1 id="intro-heading" className="text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
                         {data.name}
                     </h1>
                     <p className="mt-5 max-w-2xl text-lg font-medium leading-relaxed sm:text-xl">
@@ -48,7 +48,7 @@ export default function About({ data }: AboutProps) {
                     </div>
                 </div>
                 <Avatar
-                    className="row-start-1 inline-flex size-28 shrink-0 overflow-hidden rounded-full border-4 border-background/70 shadow-lg sm:size-36 md:row-auto md:size-48 lg:size-56"
+                    className="tui-avatar inline-flex size-28 shrink-0 overflow-hidden border border-[var(--portfolio-accent)] sm:size-36 md:size-48 lg:size-56"
                     style={{ maxWidth: "14rem", maxHeight: "14rem", aspectRatio: "1 / 1" }}
                 >
                     <AvatarImage src={data.avatar} alt={data.name} className="h-full w-full object-cover" />

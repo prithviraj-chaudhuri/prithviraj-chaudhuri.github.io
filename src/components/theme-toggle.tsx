@@ -20,7 +20,7 @@ export function ThemeToggle() {
         <Button
             type="button"
             variant="outline"
-            className="h-11"
+            className="terminal-theme-button h-8 rounded-none px-3"
             aria-label={label}
             disabled={!mounted}
             onClick={() => setTheme(isDark ? "light" : "dark")}

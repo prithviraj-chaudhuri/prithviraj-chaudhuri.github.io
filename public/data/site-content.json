@@ -692,136 +692,163 @@
                 "list": [
                     {
                         "skill": "LangGraph",
+                        "ranking": 1,
                         "tag": "frameworks",
                         "icon": "devicon-python-plain"
                     },
                     {
                         "skill": "LangChain",
+                        "ranking": 2,
                         "tag": "frameworks",
                         "icon": "devicon-python-plain"
                     },
                     {
                         "skill": "Google Workspace",
+                        "ranking": 9,
                         "tag": "platforms",
                         "icon": "devicon-googlecloud-plain"
                     },
                     {
                         "skill": "Adobe Workfront",
+                        "ranking": 8,
                         "tag": "platforms",
                         "icon": "devicon-javascript-plain"
                     },
                     {
                         "skill": "Google ADK",
+                        "ranking": 3,
                         "tag": "frameworks",
                         "icon": "devicon-googlecloud-plain"
                     },
                     {
                         "skill": "FastAPI",
+                        "ranking": 4,
                         "tag": "frameworks",
                         "icon": "devicon-python-plain"
                     },
                     {
                         "skill": "Adobe Experience Manager",
+                        "ranking": 7,
                         "tag": "platforms",
                         "icon": "devicon-javascript-plain"
                     },
                     {
                         "skill": "OpenShift",
+                        "ranking": 11,
                         "tag": "platforms",
                         "icon": "devicon-redhat-plain"
                     },
                     {
                         "skill": "Ansible",
+                        "ranking": 13,
                         "tag": "platforms",
                         "icon": "devicon-ansible-plain"
                     },
                     {
                         "skill": "Gemini Enterprise",
+                        "ranking": 23,
                         "tag": "platforms",
                         "icon": "devicon-googlecloud-plain"
                     },
                     {
                         "skill": "EKS",
+                        "ranking": 12,
                         "tag": "platforms",
                         "icon": "devicon-kubernetes-plain"
                     },
                     {
                         "skill": "OpenEdx",
+                        "ranking": 25,
                         "tag": "platforms",
                         "icon": "devicon-django-plain"
                     },
                     {
                         "skill": "ServiceNow",
+                        "ranking": 24,
                         "tag": "platforms",
                         "icon": "devicon-nodejs-plain"
                     },
                     {
                         "skill": "Langfuse",
+                        "ranking": 5,
                         "tag": "other",
                         "icon": "devicon-python-plain"
                     },
                     {
                         "skill": "MLflow",
+                        "ranking": 6,
                         "tag": "other",
                         "icon": "devicon-python-plain"
                     },
                     {
                         "skill": "MySQL",
+                        "ranking": 16,
                         "tag": "other",
                         "icon": "devicon-mysql-plain"
                     },
                     {
                         "skill": "PostgreSQL",
+                        "ranking": 15,
                         "tag": "other",
                         "icon": "devicon-postgresql-plain"
                     },
                     {
                         "skill": "JCR",
+                        "ranking": 26,
                         "tag": "other",
                         "icon": "devicon-java-plain"
                     },
                     {
                         "skill": "Redis",
+                        "ranking": 17,
                         "tag": "other",
                         "icon": "devicon-redis-plain"
                     },
                     {
                         "skill": "GitLab CI/CD",
+                        "ranking": 19,
                         "tag": "other",
                         "icon": "devicon-gitlab-plain"
                     },
                     {
                         "skill": "GitHub Actions",
+                        "ranking": 18,
                         "tag": "other",
                         "icon": "devicon-github-original"
                     },
                     {
                         "skill": "Helm Charts",
+                        "ranking": 20,
                         "tag": "other",
                         "icon": "devicon-kubernetes-plain"
                     },
                     {
                         "skill": "Kubernetes",
+                        "ranking": 10,
                         "tag": "platforms",
                         "icon": "devicon-kubernetes-plain"
                     },
                     {
                         "skill": "Linux",
+                        "ranking": 21,
                         "tag": "platforms",
                         "icon": "devicon-linux-plain"
                     },
                     {
                         "skill": "Bash",
+                        "ranking": 22,
                         "tag": "other",
                         "icon": "devicon-bash-plain"
                     },
                     {
                         "skill": "APIs",
+                        "ranking": 14,
                         "tag": "other",
                         "icon": "devicon-nodejs-plain"
                     },
                     {
                         "skill": "OpenStack",
+                        "ranking": 27,
                         "tag": "platforms",
                         "icon": "devicon-redhat-plain"
                     }
@@ -832,51 +859,61 @@
                 "list": [
                     {
                         "skill": "Next.js",
+                        "ranking": 30,
                         "tag": "frameworks",
                         "icon": "devicon-nextjs-plain"
                     },
                     {
                         "skill": "Quarkus",
+                        "ranking": 32,
                         "tag": "frameworks",
                         "icon": "devicon-java-plain"
                     },
                     {
                         "skill": "Docker",
+                        "ranking": 31,
                         "tag": "platforms",
                         "icon": "devicon-docker-plain"
                     },
                     {
                         "skill": "Snowflake",
+                        "ranking": 33,
                         "tag": "other",
                         "icon": "devicon-database-plain"
                     },
                     {
                         "skill": "MCP",
+                        "ranking": 28,
                         "tag": "other",
                         "icon": "devicon-python-plain"
                     },
                     {
                         "skill": "A2A",
+                        "ranking": 29,
                         "tag": "other",
                         "icon": "devicon-python-plain"
                     },
                     {
                         "skill": "R",
+                        "ranking": 34,
                         "tag": "programming_languages",
                         "icon": "devicon-r-plain"
                     },
                     {
                         "skill": "OpenMP",
+                        "ranking": 35,
                         "tag": "other",
                         "icon": "devicon-c-plain"
                     },
                     {
                         "skill": "MPI",
+                        "ranking": 36,
                         "tag": "other",
                         "icon": "devicon-cplusplus-plain"
                     },
                     {
                         "skill": "CUDA",
+                        "ranking": 37,
                         "tag": "other",
                         "icon": "devicon-nvidia-plain"
                     }
