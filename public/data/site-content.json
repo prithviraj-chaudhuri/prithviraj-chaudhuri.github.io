@@ -5,7 +5,6 @@
             "name": "Prithviraj Chaudhuri",
             "title": "Application Developer",
             "bio":"I’m a software engineer passionate about transforming complex ideas into simple, reliable experiences. I love crafting systems that work well, grow smoothly, and keep me learning along the way.",
-            "location": "Albany, New York, USA",
             "email": "p.chaudhuri1993@gmail.com",
             "linkedin": "https://www.linkedin.com/in/prithviraj-chaudhuri-455413b2/",
             "avatar": "/images/profile.jpeg",
@@ -627,6 +626,29 @@
                 ]
             }
         ],
+        "selected_work": [
+            {
+                "id": "ai-agents",
+                "category": "AI & Agentic Systems",
+                "title": "AI agents",
+                "description": "Developed Gemini Enterprise agents using MCP, A2A, and agent-defined tools to support no-code workflow automation and internal productivity use cases.",
+                "tags": ["Gemini Enterprise", "MCP", "A2A"]
+            },
+            {
+                "id": "enterprise-integrations",
+                "category": "AI & Agentic Systems",
+                "title": "Enterprise integrations",
+                "description": "Built an enterprise-ready MCP server with DCR authentication and Redis backend to enable secure Google Workspace interactions and AI-driven access to organizational data.",
+                "tags": ["MCP", "Google Workspace", "Redis"]
+            },
+            {
+                "id": "parallel-computing",
+                "category": "Systems Projects",
+                "title": "Parallel computing",
+                "description": "Improved performance of simulation algorithm by leveraging parallel device and multithreaded capabilities of CUDA, OpenACC, OpenMP and MPI. Optimized algorithm my carefully managing memory operations.",
+                "tags": ["CUDA", "OpenMP", "MPI"]
+            }
+        ],
         "projects": [
             {
                 "type": "AI & Agentic Systems",
@@ -666,197 +688,192 @@
         ],
         "skills": [
             {
-                "type": "Proficient",
                 "list": [
                     {
-                        "skill": "LangGraph",
-                        "tag": "frameworks",
+                        "skill": "Python",
+                        "ranking": 1,
+                        "tag": "languages",
                         "icon": "devicon-python-plain"
-                    },
-                    {
-                        "skill": "LangChain",
-                        "tag": "frameworks",
-                        "icon": "devicon-python-plain"
-                    },
-                    {
-                        "skill": "Google Workspace",
-                        "tag": "platforms",
-                        "icon": "devicon-googlecloud-plain"
-                    },
-                    {
-                        "skill": "Adobe Workfront",
-                        "tag": "platforms",
-                        "icon": "devicon-javascript-plain"
-                    },
-                    {
-                        "skill": "Google ADK",
-                        "tag": "frameworks",
-                        "icon": "devicon-googlecloud-plain"
                     },
                     {
                         "skill": "FastAPI",
+                        "ranking": 2,
                         "tag": "frameworks",
-                        "icon": "devicon-python-plain"
+                        "icon": "devicon-fastapi-plain"
+                    },
+                    {
+                        "skill": "LangGraph",
+                        "ranking": 3,
+                        "tag": "frameworks",
+                        "icon": "lucide-workflow"
+                    },
+                    {
+                        "skill": "LangChain",
+                        "ranking": 4,
+                        "tag": "frameworks",
+                        "icon": "lucide-link"
+                    },
+                    {
+                        "skill": "MCP",
+                        "ranking": 5,
+                        "tag": "tools",
+                        "icon": "lucide-plug"
+                    },
+                    {
+                        "skill": "Java",
+                        "ranking": 6,
+                        "tag": "languages",
+                        "icon": "devicon-java-plain"
+                    },
+                    {
+                        "skill": "Spring Boot",
+                        "ranking": 7,
+                        "tag": "frameworks",
+                        "icon": "devicon-spring-plain"
+                    },
+                    {
+                        "skill": "Apache Sling",
+                        "ranking": 8,
+                        "tag": "frameworks",
+                        "icon": "devicon-apache-plain"
                     },
                     {
                         "skill": "Adobe Experience Manager",
+                        "ranking": 9,
                         "tag": "platforms",
-                        "icon": "devicon-javascript-plain"
+                        "icon": "lucide-panels"
+                    },
+                    {
+                        "skill": "JCR",
+                        "ranking": 10,
+                        "tag": "tools",
+                        "icon": "lucide-database"
+                    },
+                    {
+                        "skill": "Docker",
+                        "ranking": 11,
+                        "tag": "platforms",
+                        "icon": "devicon-docker-plain"
                     },
                     {
                         "skill": "OpenShift",
+                        "ranking": 12,
                         "tag": "platforms",
                         "icon": "devicon-redhat-plain"
                     },
                     {
-                        "skill": "Ansible",
-                        "tag": "platforms",
-                        "icon": "devicon-ansible-plain"
-                    },
-                    {
-                        "skill": "Gemini Enterprise",
-                        "tag": "platforms",
-                        "icon": "devicon-googlecloud-plain"
-                    },
-                    {
-                        "skill": "EKS",
+                        "skill": "Kubernetes",
+                        "ranking": 13,
                         "tag": "platforms",
                         "icon": "devicon-kubernetes-plain"
                     },
                     {
-                        "skill": "OpenEdx",
+                        "skill": "EKS",
+                        "ranking": 14,
                         "tag": "platforms",
-                        "icon": "devicon-django-plain"
+                        "icon": "devicon-amazonwebservices-plain"
                     },
                     {
-                        "skill": "ServiceNow",
-                        "tag": "platforms",
-                        "icon": "devicon-nodejs-plain"
+                        "skill": "Helm Charts",
+                        "ranking": 15,
+                        "tag": "tools",
+                        "icon": "devicon-helm-plain"
+                    },
+                    {
+                        "skill": "Ansible",
+                        "ranking": 16,
+                        "tag": "tools",
+                        "icon": "devicon-ansible-plain"
                     },
                     {
                         "skill": "Langfuse",
-                        "tag": "other",
-                        "icon": "devicon-python-plain"
+                        "ranking": 17,
+                        "tag": "tools",
+                        "icon": "lucide-activity"
                     },
                     {
                         "skill": "MLflow",
-                        "tag": "other",
-                        "icon": "devicon-python-plain"
+                        "ranking": 18,
+                        "tag": "tools",
+                        "icon": "lucide-chart-line"
+                    },
+                    {
+                        "skill": "Gemini Enterprise",
+                        "ranking": 19,
+                        "tag": "platforms",
+                        "icon": "lucide-sparkles"
+                    },
+                    {
+                        "skill": "A2A",
+                        "ranking": 20,
+                        "tag": "tools",
+                        "icon": "lucide-network"
+                    },
+                    {
+                        "skill": "Google ADK",
+                        "ranking": 21,
+                        "tag": "frameworks",
+                        "icon": "devicon-googlecloud-plain"
+                    },
+                    {
+                        "skill": "ServiceNow",
+                        "ranking": 22,
+                        "tag": "platforms",
+                        "icon": "lucide-workflow"
                     },
                     {
                         "skill": "MySQL",
-                        "tag": "other",
+                        "ranking": 23,
+                        "tag": "platforms",
                         "icon": "devicon-mysql-plain"
                     },
                     {
                         "skill": "PostgreSQL",
-                        "tag": "other",
+                        "ranking": 24,
+                        "tag": "platforms",
                         "icon": "devicon-postgresql-plain"
                     },
                     {
-                        "skill": "JCR",
-                        "tag": "other",
-                        "icon": "devicon-java-plain"
-                    },
-                    {
                         "skill": "Redis",
-                        "tag": "other",
+                        "ranking": 25,
+                        "tag": "platforms",
                         "icon": "devicon-redis-plain"
                     },
                     {
                         "skill": "GitLab CI/CD",
-                        "tag": "other",
+                        "ranking": 26,
+                        "tag": "tools",
                         "icon": "devicon-gitlab-plain"
                     },
                     {
                         "skill": "GitHub Actions",
-                        "tag": "other",
-                        "icon": "devicon-github-original"
-                    },
-                    {
-                        "skill": "Helm Charts",
-                        "tag": "other",
-                        "icon": "devicon-kubernetes-plain"
-                    },
-                    {
-                        "skill": "Kubernetes",
-                        "tag": "platforms",
-                        "icon": "devicon-kubernetes-plain"
+                        "ranking": 27,
+                        "tag": "tools",
+                        "icon": "devicon-githubactions-plain"
                     },
                     {
                         "skill": "Linux",
+                        "ranking": 28,
                         "tag": "platforms",
                         "icon": "devicon-linux-plain"
                     },
                     {
                         "skill": "Bash",
-                        "tag": "other",
+                        "ranking": 29,
+                        "tag": "languages",
                         "icon": "devicon-bash-plain"
                     },
                     {
                         "skill": "APIs",
-                        "tag": "other",
-                        "icon": "devicon-nodejs-plain"
+                        "ranking": 30,
+                        "tag": "tools",
+                        "icon": "lucide-webhook"
                     },
                     {
-                        "skill": "OpenStack",
-                        "tag": "platforms",
-                        "icon": "devicon-redhat-plain"
-                    }
-                ]
-            },
-            {
-                "type": "Intermediate",
-                "list": [
-                    {
-                        "skill": "Next.js",
-                        "tag": "frameworks",
-                        "icon": "devicon-nextjs-plain"
-                    },
-                    {
-                        "skill": "Quarkus",
-                        "tag": "frameworks",
-                        "icon": "devicon-java-plain"
-                    },
-                    {
-                        "skill": "Docker",
-                        "tag": "platforms",
-                        "icon": "devicon-docker-plain"
-                    },
-                    {
-                        "skill": "Snowflake",
-                        "tag": "other",
-                        "icon": "devicon-database-plain"
-                    },
-                    {
-                        "skill": "MCP",
-                        "tag": "other",
-                        "icon": "devicon-python-plain"
-                    },
-                    {
-                        "skill": "A2A",
-                        "tag": "other",
-                        "icon": "devicon-python-plain"
-                    },
-                    {
-                        "skill": "R",
-                        "tag": "programming_languages",
-                        "icon": "devicon-r-plain"
-                    },
-                    {
-                        "skill": "OpenMP",
-                        "tag": "other",
-                        "icon": "devicon-c-plain"
-                    },
-                    {
-                        "skill": "MPI",
-                        "tag": "other",
-                        "icon": "devicon-cplusplus-plain"
-                    },
-                    {
-                        "skill": "CUDA",
-                        "tag": "other",
-                        "icon": "devicon-nvidia-plain"
+                        "skill": "JavaScript",
+                        "ranking": 31,
+                        "tag": "languages",
+                        "icon": "devicon-javascript-plain"
                     }
                 ]
             }

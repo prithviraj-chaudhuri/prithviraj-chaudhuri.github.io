@@ -55,11 +55,11 @@ const defaultProjectsData: ProjectCategory[] = [
 
 export default function Project({ data = defaultProjectsData }: ProjectProps) {
     return (
-        <Card className="">
+        <Card id="projects" className="scroll-mt-6">
             <CardHeader>
                 <CardTitle asChild className="text-2xl tracking-tight">
                     <h2 className="flex items-center gap-x-2">
-                        <FilesIcon aria-hidden="true" className="inline-block h-8 w-8 text-primary" />
+                        <FilesIcon aria-hidden="true" className="inline-block h-7 w-7 text-[var(--portfolio-accent)]" />
                         Projects
                     </h2>
                 </CardTitle>
@@ -73,9 +73,9 @@ export default function Project({ data = defaultProjectsData }: ProjectProps) {
                                 <h3 className="font-bold text-base">{category.type}</h3>
                             </AccordionTrigger>
                             <AccordionContent>
-                                <div className="space-y-2">
+                                <div className="max-w-[65ch] space-y-4 text-sm leading-7 text-muted-foreground">
                                     {category.list?.map((project, projectIndex) => (
-                                        <div key={projectIndex} className="mb-4">
+                                        <div key={projectIndex}>
                                             <p>{project}</p>
                                         </div>
                                     ))}

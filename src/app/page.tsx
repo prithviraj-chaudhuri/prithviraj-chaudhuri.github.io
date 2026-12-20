@@ -4,7 +4,7 @@ import About from "@/components/sections/about"
 import Experience from "@/components/sections/experience"
 import Education from "@/components/sections/education"
 import Skill from "@/components/sections/skill"
-import Project from "@/components/sections/projects"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 import siteContent from "../../public/data/site-content.json"
 import Github from "@/components/sections/stats"
@@ -20,12 +20,6 @@ const portfolioJsonLd = {
   "url": site.url,
   "jobTitle": person.title,
   "email": `mailto:${person.email}`,
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Albany",
-    "addressRegion": "New York",
-    "addressCountry": "US"
-  },
   "sameAs": [
     person.linkedin,
     "https://github.com/prithviraj-chaudhuri"
@@ -47,12 +41,6 @@ const personJsonLd = {
     person.linkedin,
     "https://github.com/prithviraj-chaudhuri"
   ],
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Albany",
-    "addressRegion": "New York",
-    "addressCountry": "US"
-  },
   "knowsAbout": siteContent.content.skills.flatMap((group: { list?: { skill?: string }[] }) =>
     (group.list ?? []).map((skill: { skill?: string }) => skill.skill).filter(Boolean)
   ),
@@ -73,18 +61,23 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <main id="main-content" className="flex flex-col items-center justify-center min-h-screen">
-        <div className="grid gap-4 p-8 max-w-[1500px] mx-auto md:grid-cols-3 md:mt-20">
-          <div className="grid gap-4 md:col-span-1 content-start">
-            <About data={siteContent.content.contact}/>
-            <Skill data={siteContent.content.skills}/>
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-background focus:p-3 focus:text-foreground">Skip to content</a>
+      <main id="main-content" className="terminal-shell mx-auto min-h-screen max-w-[1440px] px-4 py-6 sm:px-8 sm:py-10 lg:px-12">
+        <header className="terminal-chrome mb-4" aria-label="Terminal window">
+          <div className="terminal-chrome__dots" aria-hidden="true"><span /><span /><span /></div>
+          <p className="terminal-chrome__title">portfolio://prithviraj</p>
+          <div className="terminal-chrome__theme"><ThemeToggle /></div>
+        </header>
+        <About data={siteContent.content.contact} githubUsername={siteContent.content.github_username}/>
+        <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
+          <div className="grid min-w-0 gap-8">
+            <Experience data={siteContent.content.experience} skills={siteContent.content.skills}/>
+            <Education data={siteContent.content.educational_qualification}/>
             <Github username={siteContent.content.github_username}/>
           </div>
-          <div className="grid gap-4 md:col-span-2 content-start">
-            <Experience data={siteContent.content.experience}/>
-            <Education data={siteContent.content.educational_qualification}/>
-            <Project data={siteContent.content.projects}/>
-          </div>
+          <aside aria-label="Skills" className="grid min-w-0 gap-8">
+            <Skill data={siteContent.content.skills}/>
+          </aside>
         </div>
       </main>
     </>

@@ -74,11 +74,11 @@ const defaultData: EducationItem[] = [
 
 export default function Education({ data = defaultData }: EducationProps) {
     return (
-        <Card className="">
+        <Card id="education" className="scroll-mt-6">
             <CardHeader>
                 <CardTitle asChild className="text-2xl tracking-tight">
                     <h2 className="flex items-center gap-x-2">
-                        <GraduationCap aria-hidden="true" className="inline-block h-8 w-8 text-primary" />
+                        <GraduationCap aria-hidden="true" className="inline-block h-7 w-7 text-[var(--portfolio-accent)]" />
                         Education
                     </h2>
                 </CardTitle>
@@ -89,19 +89,24 @@ export default function Education({ data = defaultData }: EducationProps) {
                     {data.map((item) => (
                         <AccordionItem key={item.id} value={item.id || ""}>
                             <AccordionTrigger>
-                                <h3 className="font-bold text-base">{item.title}</h3>
-                                <span className="text-xs bg-muted px-2 py-1 rounded ml-auto">
-                                    {item.period}
+                                <span className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                                    <span className="min-w-0">
+                                        <span className="text-base font-bold">{item.title}</span>
+                                        <br />
+                                        <span className="text-sm font-normal text-muted-foreground">{item.institution}</span>
+                                    </span>
+                                    <span className="rounded bg-muted px-2 py-1 text-xs">
+                                        {item.period}
+                                    </span>
                                 </span>
                             </AccordionTrigger>
                             <AccordionContent>
-                                <div className="space-y-2 text-sm"> 
-                                    <p className="font-semibold text-foreground">{item.institution}</p>
+                                <div className="space-y-3 text-sm leading-7">
                                     <p className="font-semibold text-foreground/90">{item.grade}</p>
                                     {item.courses && (
                                         <>
                                             <p className="font-medium mt-2">Key Courses:</p>
-                                            <ul className="list-disc list-inside ml-4">
+                                            <ul className="ml-4 list-inside list-disc space-y-1 text-muted-foreground">
                                                 {item.courses.map((course, index) => (
                                                     <li key={index}>{course}</li>
                                                 ))}
@@ -111,7 +116,7 @@ export default function Education({ data = defaultData }: EducationProps) {
                                     {item.projects && item.projects.length > 0 && (
                                         <>
                                             <p className="font-medium mt-2">Projects:</p>
-                                            <ul className="list-disc list-inside ml-4">
+                                            <ul className="ml-4 list-inside list-disc space-y-1 text-muted-foreground">
                                                 {item.projects.map((project, index) => (
                                                     <li key={index}>{project}</li>
                                                 ))}
