@@ -46,9 +46,9 @@ export async function getGithubContributions(username: string): Promise<Contribu
             return { date, count, level };
         }).sort((a, b) => a.date.localeCompare(b.date));
 
-        if (contributions.length < 365 || contributions.length > 366 || contributions.some((day, index) => {
+        if (contributions.length < 365 || contributions.length > 371 || contributions.some((day, index) => {
             const time = Date.parse(`${day.date}T00:00:00Z`);
-            return !Number.isFinite(time) || (index > 0 && time - Date.parse(`${contributions[index - 1].date}T00:00:00Z`) !== 86400000);
+            return !Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== day.date || (index > 0 && time - Date.parse(`${contributions[index - 1].date}T00:00:00Z`) !== 86400000);
         })) {
             throw new Error("GitHub contribution calendar is incomplete");
         }

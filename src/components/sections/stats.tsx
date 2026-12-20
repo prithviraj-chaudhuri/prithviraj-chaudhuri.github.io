@@ -88,6 +88,28 @@ export default async function Github({ username }: { username: string }) {
                                 {[0, 1, 2, 3, 4].map((level) => <span key={level} aria-hidden="true" className={`contribution-cell contribution-level-${level}`} />)}
                                 <span>More</span>
                             </div>
+                            <details className="text-sm">
+                                <summary className="portfolio-link w-fit cursor-pointer">View daily contributions</summary>
+                                <table className="mt-3 w-full text-left">
+                                    <caption className="sr-only">Daily GitHub contributions</caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" className="pb-2 pr-4">Date</th>
+                                            <th scope="col" className="pb-2">Contributions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {contributions.map((day) => (
+                                            <tr key={day.date}>
+                                                <th scope="row" className="pr-4 font-normal">
+                                                    <time dateTime={day.date}>{dateFormatter.format(new Date(`${day.date}T00:00:00Z`))}</time>
+                                                </th>
+                                                <td>{day.count.toLocaleString("en")}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </details>
                         </div>
                     ) : (
                         <p className="py-6 text-sm text-muted-foreground">Unable to load GitHub contributions. Visit the profile to see the calendar.</p>

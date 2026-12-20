@@ -29,16 +29,16 @@ The site defaults to light mode and remembers a visitor's theme selection.
 The GitHub contribution calendar reads the public calendar for
 `content.github_username` from GitHub and refreshes it hourly. It shows an
 unavailable message if GitHub cannot be reached or changes its calendar markup.
+The calendar also provides an expandable table of daily counts.
 
 Experience technology badges reuse the icons configured for matching skills;
 other technologies use a mapped icon or a generic code icon. Skill `icon`
 values support Devicon classes and the Lucide names in
 `src/components/skill-icon.tsx`.
 
-Edit `content.selected_work` in `public/data/site-content.json` to add, remove,
-reorder, or update the featured cards. Each card has a unique `id`, `category`,
-`title`, `description`, and `tags`. The complete project list is maintained
-separately under `content.projects`.
+Featured-work and project data remain in `content.selected_work` and
+`content.projects` in `public/data/site-content.json`, but neither section is
+currently displayed on the homepage.
 
 ### Development build output
 
