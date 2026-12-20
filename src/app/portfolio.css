@@ -46,7 +46,6 @@
 :root {
   --radius: 0.625rem;
   --portfolio-accent: #096b65;
-  --portfolio-accent-foreground: #ffffff;
   --portfolio-glow: rgb(13 148 136 / 10%);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -83,7 +82,6 @@
 
 .dark {
   --portfolio-accent: #70d8c6;
-  --portfolio-accent-foreground: #062e2a;
   --portfolio-glow: rgb(45 212 191 / 9%);
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -168,16 +166,6 @@ nextjs-portal {
   outline: 2px solid var(--portfolio-accent);
   outline-offset: 3px;
   border-radius: 2px;
-}
-
-.portfolio-primary {
-  background-color: var(--portfolio-accent);
-  color: var(--portfolio-accent-foreground);
-}
-
-.portfolio-primary:hover {
-  background-color: var(--portfolio-accent);
-  opacity: 0.9;
 }
 
 @media (prefers-reduced-motion: reduce) {

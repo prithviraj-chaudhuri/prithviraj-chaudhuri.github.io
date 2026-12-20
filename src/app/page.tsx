@@ -22,12 +22,6 @@ const portfolioJsonLd = {
   "url": site.url,
   "jobTitle": person.title,
   "email": `mailto:${person.email}`,
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Albany",
-    "addressRegion": "New York",
-    "addressCountry": "US"
-  },
   "sameAs": [
     person.linkedin,
     "https://github.com/prithviraj-chaudhuri"
@@ -49,12 +43,6 @@ const personJsonLd = {
     person.linkedin,
     "https://github.com/prithviraj-chaudhuri"
   ],
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Albany",
-    "addressRegion": "New York",
-    "addressCountry": "US"
-  },
   "knowsAbout": siteContent.content.skills.flatMap((group: { list?: { skill?: string }[] }) =>
     (group.list ?? []).map((skill: { skill?: string }) => skill.skill).filter(Boolean)
   ),

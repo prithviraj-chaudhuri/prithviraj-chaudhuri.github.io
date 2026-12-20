@@ -1,5 +1,3 @@
-import { ArrowDown } from "lucide-react";
-
 interface SelectedWorkItem {
     id: string;
     category: string;
@@ -11,14 +9,9 @@ interface SelectedWorkItem {
 export default function SelectedWork({ data }: { data: SelectedWorkItem[] }) {
     return (
         <section id="selected-work" aria-labelledby="selected-work-heading" className="@container min-w-0 scroll-mt-6">
-            <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-                <div>
-                    <p className="section-eyebrow">A closer look</p>
-                    <h2 id="selected-work-heading" className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Selected work</h2>
-                </div>
-                <a href="#projects" className="portfolio-link inline-flex items-center gap-1 text-sm font-medium">
-                    All projects <ArrowDown aria-hidden="true" className="size-4" />
-                </a>
+            <div className="mb-4">
+                <p className="section-eyebrow">A closer look</p>
+                <h2 id="selected-work-heading" className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Selected work</h2>
             </div>
             <div className="grid grid-cols-1 gap-4 @lg:grid-cols-2 @3xl:grid-cols-3">
                 {data.map(({ id, category, title, description, tags }) => (
