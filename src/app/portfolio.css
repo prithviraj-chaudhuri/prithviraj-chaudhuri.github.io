@@ -58,7 +58,7 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: #595959;
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
@@ -94,7 +94,7 @@
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted-foreground: #bcbcbc;
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
@@ -167,6 +167,73 @@ nextjs-portal {
   outline-offset: 3px;
   border-radius: 2px;
 }
+
+.contribution-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.contribution-scroll:focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 3px;
+}
+
+.contribution-calendar {
+  display: flex;
+  width: max-content;
+  gap: 8px;
+}
+
+.contribution-weekdays,
+.contribution-week {
+  display: grid;
+  grid-template-rows: 18px repeat(7, 12px);
+  gap: 3px;
+}
+
+.contribution-weekdays {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  line-height: 12px;
+}
+
+.contribution-weekdays span:nth-child(1) { grid-row: 3; }
+.contribution-weekdays span:nth-child(2) { grid-row: 5; }
+.contribution-weekdays span:nth-child(3) { grid-row: 7; }
+
+.contribution-weeks {
+  display: flex;
+  gap: 3px;
+}
+
+.contribution-week {
+  width: 12px;
+}
+
+.contribution-month {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.contribution-cell {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.contribution-level-0 { background: #e8ebee; }
+.contribution-level-1 { background: #9be9a8; }
+.contribution-level-2 { background: #40c463; }
+.contribution-level-3 { background: #30a14e; }
+.contribution-level-4 { background: #216e39; }
+
+.dark .contribution-level-0 { background: #30363d; }
+.dark .contribution-level-1 { background: #0e4429; }
+.dark .contribution-level-2 { background: #006d32; }
+.dark .contribution-level-3 { background: #26a641; }
+.dark .contribution-level-4 { background: #39d353; }
 
 body {
   min-height: 100vh;

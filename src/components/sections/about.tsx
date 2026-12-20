@@ -7,7 +7,6 @@ interface AboutProps {
     data: {
         name: string;
         title: string;
-        bio: string;
         email: string;
         linkedin: string;
         avatar: string;
@@ -28,9 +27,6 @@ export default function About({ data }: AboutProps) {
                     </h1>
                     <p className="mt-5 max-w-2xl text-lg font-medium leading-relaxed sm:text-xl">
                         Building reliable applications, AI-powered tools, and developer experiences.
-                    </p>
-                    <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-                        {data.bio}
                     </p>
                     <div className="mt-7 flex flex-wrap gap-3">
                         <Button asChild variant="outline" size="lg" className="h-11">

@@ -4,7 +4,6 @@ import About from "@/components/sections/about"
 import Experience from "@/components/sections/experience"
 import Education from "@/components/sections/education"
 import Skill from "@/components/sections/skill"
-import Project from "@/components/sections/projects"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 import siteContent from "../../public/data/site-content.json"
@@ -70,15 +69,14 @@ export default function Home() {
           <div className="terminal-chrome__theme"><ThemeToggle /></div>
         </header>
         <About data={siteContent.content.contact}/>
-        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
-          <div className="grid min-w-0 gap-6">
-            <Experience data={siteContent.content.experience}/>
+        <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
+          <div className="grid min-w-0 gap-8">
+            <Experience data={siteContent.content.experience} skills={siteContent.content.skills}/>
             <Education data={siteContent.content.educational_qualification}/>
-            <Project data={siteContent.content.projects}/>
-          </div>
-          <aside aria-label="Skills and GitHub" className="grid min-w-0 gap-6">
-            <Skill data={siteContent.content.skills}/>
             <Github username={siteContent.content.github_username}/>
+          </div>
+          <aside aria-label="Skills" className="grid min-w-0 gap-8">
+            <Skill data={siteContent.content.skills}/>
           </aside>
         </div>
       </main>

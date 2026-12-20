@@ -73,9 +73,9 @@ export default function Project({ data = defaultProjectsData }: ProjectProps) {
                                 <h3 className="font-bold text-base">{category.type}</h3>
                             </AccordionTrigger>
                             <AccordionContent>
-                                <div className="space-y-2">
+                                <div className="max-w-[65ch] space-y-4 text-sm leading-7 text-muted-foreground">
                                     {category.list?.map((project, projectIndex) => (
-                                        <div key={projectIndex} className="mb-4">
+                                        <div key={projectIndex}>
                                             <p>{project}</p>
                                         </div>
                                     ))}

@@ -77,19 +77,19 @@ export default function Skill({ data = skillsData }: SkillProps) {
                     </h2>
                 </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="space-y-7">
                 {data.map((category) => (
-                    <div key={category.type} className="mb-4">
-                        <div className="border-b border-border pb-2 mb-2">
-                            <span className="font-medium">
+                    <div key={category.type}>
+                        <div className="mb-4 border-b border-border pb-3">
+                            <span className="text-sm font-semibold">
                                 {category.type}
                             </span>
                         </div>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-wrap gap-x-2 gap-y-3">
                             {[...(category.list ?? [])]
                                 .sort((a, b) => (a.ranking ?? Infinity) - (b.ranking ?? Infinity))
                                 .map((item, index) => (
-                                <div key={index} className="flex items-center gap-1.5 text-sm bg-muted px-2 py-1 rounded">
+                                <div key={index} className="flex items-center gap-2 rounded bg-muted px-3 py-1.5 text-sm leading-5">
                                     {item.icon && <i aria-hidden="true" className={item.icon}></i>}
                                     <span>{item.skill}</span>
                                 </div>

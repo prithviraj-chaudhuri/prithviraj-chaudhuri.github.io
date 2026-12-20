@@ -95,13 +95,13 @@ export default function Education({ data = defaultData }: EducationProps) {
                                 </span>
                             </AccordionTrigger>
                             <AccordionContent>
-                                <div className="space-y-2 text-sm"> 
+                                <div className="space-y-3 text-sm leading-7">
                                     <p className="font-semibold text-foreground">{item.institution}</p>
                                     <p className="font-semibold text-foreground/90">{item.grade}</p>
                                     {item.courses && (
                                         <>
                                             <p className="font-medium mt-2">Key Courses:</p>
-                                            <ul className="list-disc list-inside ml-4">
+                                            <ul className="ml-4 list-inside list-disc space-y-1 text-muted-foreground">
                                                 {item.courses.map((course, index) => (
                                                     <li key={index}>{course}</li>
                                                 ))}
@@ -111,7 +111,7 @@ export default function Education({ data = defaultData }: EducationProps) {
                                     {item.projects && item.projects.length > 0 && (
                                         <>
                                             <p className="font-medium mt-2">Projects:</p>
-                                            <ul className="list-disc list-inside ml-4">
+                                            <ul className="ml-4 list-inside list-disc space-y-1 text-muted-foreground">
                                                 {item.projects.map((project, index) => (
                                                     <li key={index}>{project}</li>
                                                 ))}
