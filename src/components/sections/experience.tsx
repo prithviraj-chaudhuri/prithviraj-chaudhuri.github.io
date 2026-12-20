@@ -14,8 +14,9 @@ import {
     SheetTitle, 
     SheetTrigger 
 } from "../ui/sheet";
-import { ArrowRight, Briefcase, Code2 } from "lucide-react";
+import { ArrowRight, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import SkillIcon from "@/components/skill-icon";
 
 interface Project {
     description: string;
@@ -44,18 +45,18 @@ const technologyIcons: Record<string, string> = {
     "aws": "devicon-amazonwebservices-plain",
     "fastmcp": "devicon-python-plain",
     "google vertex ai": "devicon-googlecloud-plain",
-    "aem": "devicon-javascript-plain",
+    "aem": "lucide-panels",
     "snowflake": "",
     "java sprint boot": "devicon-spring-plain",
     "openshift virtualization": "devicon-redhat-plain",
     "oc cli": "devicon-redhat-plain",
     "ansible automation platform": "devicon-ansible-plain",
-    "apache sling": "devicon-java-plain",
+    "apache sling": "devicon-apache-plain",
     "osgi": "devicon-java-plain",
     "react": "devicon-react-original",
     "amazon eks": "devicon-kubernetes-plain",
     "aws eks": "devicon-kubernetes-plain",
-    "helm": "devicon-kubernetes-plain",
+    "helm": "devicon-helm-plain",
     "aws cli": "devicon-amazonwebservices-plain",
     "gitlab": "devicon-gitlab-plain",
     "gitlab pipelines": "devicon-gitlab-plain",
@@ -228,7 +229,7 @@ export default function Experience({ data = defaultExperienceData, skills = [] }
                                                                                     const icon = technologyIcons[name] ?? skillIcons.get(name);
                                                                                     return (
                                                                                         <span key={techIndex} className="flex items-center gap-2 rounded bg-muted px-3 py-1.5 text-sm leading-5 text-foreground">
-                                                                                            {icon ? <i aria-hidden="true" className={icon} /> : <Code2 aria-hidden="true" className="h-4 w-4 shrink-0" />}
+                                                                                            <SkillIcon icon={icon} />
                                                                                             <span>{tech}</span>
                                                                                         </span>
                                                                                     );

@@ -68,7 +68,7 @@ export default function Home() {
           <p className="terminal-chrome__title">portfolio://prithviraj</p>
           <div className="terminal-chrome__theme"><ThemeToggle /></div>
         </header>
-        <About data={siteContent.content.contact}/>
+        <About data={siteContent.content.contact} githubUsername={siteContent.content.github_username}/>
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
           <div className="grid min-w-0 gap-8">
             <Experience data={siteContent.content.experience} skills={siteContent.content.skills}/>

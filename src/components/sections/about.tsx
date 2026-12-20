@@ -4,6 +4,7 @@ import { ArrowUpRight, Download, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface AboutProps {
+    githubUsername: string;
     data: {
         name: string;
         title: string;
@@ -14,7 +15,7 @@ interface AboutProps {
     };
 }
 
-export default function About({ data }: AboutProps) {
+export default function About({ data, githubUsername }: AboutProps) {
     return (
         <section aria-labelledby="intro-heading" className="hero-panel tui-panel relative overflow-hidden p-6 sm:p-8 lg:p-10">
             <div className="relative grid min-w-0 items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12">
@@ -39,6 +40,10 @@ export default function About({ data }: AboutProps) {
                         </a>
                         <a className="portfolio-link inline-flex items-center gap-1" href={data.linkedin} target="_blank" rel="noopener noreferrer">
                             LinkedIn <ArrowUpRight aria-hidden="true" className="size-4" />
+                            <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                        <a className="portfolio-link inline-flex items-center gap-1" href={`https://github.com/${githubUsername}`} target="_blank" rel="noopener noreferrer">
+                            GitHub <ArrowUpRight aria-hidden="true" className="size-4" />
                             <span className="sr-only"> (opens in a new tab)</span>
                         </a>
                     </div>

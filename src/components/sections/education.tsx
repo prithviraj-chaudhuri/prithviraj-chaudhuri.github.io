@@ -89,14 +89,19 @@ export default function Education({ data = defaultData }: EducationProps) {
                     {data.map((item) => (
                         <AccordionItem key={item.id} value={item.id || ""}>
                             <AccordionTrigger>
-                                <h3 className="font-bold text-base">{item.title}</h3>
-                                <span className="text-xs bg-muted px-2 py-1 rounded ml-auto">
-                                    {item.period}
+                                <span className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                                    <span className="min-w-0">
+                                        <span className="text-base font-bold">{item.title}</span>
+                                        <br />
+                                        <span className="text-sm font-normal text-muted-foreground">{item.institution}</span>
+                                    </span>
+                                    <span className="rounded bg-muted px-2 py-1 text-xs">
+                                        {item.period}
+                                    </span>
                                 </span>
                             </AccordionTrigger>
                             <AccordionContent>
                                 <div className="space-y-3 text-sm leading-7">
-                                    <p className="font-semibold text-foreground">{item.institution}</p>
                                     <p className="font-semibold text-foreground/90">{item.grade}</p>
                                     {item.courses && (
                                         <>
